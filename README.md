@@ -2,7 +2,7 @@ Smallpox reached 218,000 reported cases in 1974, more than in any other year sin
 
 ## What stands out
 
-- **The worst year came just before the end.** India reported 188,000 cases in 1974, 86% of the world total. In 1975 it reported 1,400, and in 1976 none.
+- **Cases surged just before the end.** India reported 188,000 cases in 1974, 86% of the world total. In 1975 it reported 1,400, and in 1976 none.
 - **The United States had smallpox well into the 1930s.** It reported 111,000 cases in 1920 and at least 30,000 every year to 1931. Most were a mild form that killed few people. Its last reported cases were in 1949.
 - **The last cases came from a laboratory.** Two people caught smallpox in Birmingham, England, in 1978.
 - **Late reports changed the record.** For 1964, WHO knew of 50,000 cases in 1967. Its final figure was 77,000.
