@@ -1,0 +1,394 @@
+{
+  "name": "smallpox-cases",
+  "title": "Smallpox Cases by Country until Eradication",
+  "description": "Smallpox reached 218,000 reported cases in 1974, more than in any other year since at least 1959, then was gone from nature by the end of 1977. Reported cases by country and year from the 1920s to the last outbreak in 1978, with world totals from 1959.",
+  "keywords": [
+    "smallpox cases by country",
+    "smallpox cases by year",
+    "smallpox eradication data",
+    "smallpox statistics",
+    "smallpox world total",
+    "last smallpox case",
+    "smallpox in India 1974",
+    "smallpox cases United States",
+    "eradicated diseases data"
+  ],
+  "licenses": [
+    {
+      "name": "WHO-terms",
+      "title": "WHO terms: the book is under copyright; permission is required for commercial use of WHO material. The figures here are facts",
+      "path": "https://www.who.int/about/policies/publishing/copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fenner, Henderson, Arita, Ježek and Ladnyi, Smallpox and its Eradication, World Health Organization, Geneva, 1988",
+      "path": "https://iris.who.int/handle/10665/39485"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-23"
+  },
+  "resources": [
+    {
+      "name": "world",
+      "path": "data/world.csv",
+      "title": "Reported smallpox cases in the world each year, 1959 to 1978",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year."
+          },
+          {
+            "name": "cases",
+            "type": "integer",
+            "description": "Smallpox cases reported in the world that year. True cases were far more numerous."
+          },
+          {
+            "name": "cases_known_in_1967",
+            "type": "integer",
+            "description": "The world total for the same year as it stood in April 1967, before late reports came in. Given for 1959 to 1966."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "WHO total: printed in the WHO history. Sum of countries: the history prints no total, so the country figures are added up.",
+            "constraints": {
+              "enum": [
+                "WHO total",
+                "Sum of countries"
+              ]
+            }
+          },
+          {
+            "name": "top_country",
+            "type": "string",
+            "description": "Country that reported the most cases that year."
+          },
+          {
+            "name": "top_country_cases",
+            "type": "integer",
+            "description": "Cases reported by that country."
+          },
+          {
+            "name": "countries_with_cases",
+            "type": "integer",
+            "description": "Number of countries with at least one reported case, imported cases included. Pakistan is not counted in 1967 to 1969, nor Ethiopia in 1967 and 1968, because their figures are missing."
+          },
+          {
+            "name": "source_page",
+            "type": "string",
+            "description": "Where the total is printed in the WHO history (page numbers of the book)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "cases-by-country",
+      "path": "data/cases-by-country.csv",
+      "title": "Reported smallpox cases by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, under its present name where it still exists."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Three-letter ISO country code. Blank for former states and groups of territories: Czechoslovakia, French West Africa, Indochina, Korea, Ruanda-Urundi, USSR and Yugoslavia."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year."
+          },
+          {
+            "name": "cases",
+            "type": "integer",
+            "description": "Smallpox cases reported that year. Blank where only deaths were recorded or the number is not known; 0 means none were reported."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Smallpox deaths, given only for years when the country reported deaths and not cases."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "What to know about this figure, such as imported cases only, or part of a year."
+          },
+          {
+            "name": "source_page",
+            "type": "string",
+            "description": "Table and page of the WHO history the figure comes from."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-cases",
+      "title": "Smallpox hit 218,000 reported cases in 1974, three years before the last natural case",
+      "description": "Smallpox cases reported worldwide each year. India alone reported 188,000 of the 1974 cases.",
+      "resources": [
+        "world"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.cases)",
+            "as": "n"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0,
+              "labelOverlap": true,
+              "values": [
+                1959,
+                1962,
+                1965,
+                1968,
+                1971,
+                1974,
+                1977
+              ],
+              "ticks": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "n",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Reported cases",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    240000
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.yr == 1974",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "ordinal",
+                  "title": "Year"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "title": "Reported cases",
+                  "format": ",d"
+                },
+                {
+                  "field": "top_country",
+                  "type": "nominal",
+                  "title": "Most cases in"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1974"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "n",
+                "type": "quantitative"
+              },
+              "text": {
+                "value": "218,000"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "us-uk-cases",
+      "title": "The United States still had 48,000 smallpox cases in 1930",
+      "description": "Smallpox cases reported each year in the United States and the United Kingdom. Most of the American cases were a mild form that killed few people.",
+      "resources": [
+        "cases-by-country"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "(datum.country == 'United States' || datum.country == 'United Kingdom') && datum.yr <= 1950"
+          },
+          {
+            "calculate": "toNumber(datum.cases)",
+            "as": "n"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 6
+            },
+            "scale": {
+              "domain": [
+                1900,
+                1950
+              ],
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Reported cases",
+              "format": ",d",
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "United States",
+                    "United Kingdom"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "n",
+                  "title": "Reported cases",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1930 && datum.country == 'United States'"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "color": "#111827"
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1930 && datum.country == 'United States'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": -6,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "value": "48,000 in 1930"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
