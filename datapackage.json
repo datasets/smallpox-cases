@@ -16,7 +16,7 @@
   "licenses": [
     {
       "name": "WHO-terms",
-      "title": "WHO terms: the book is under copyright; permission is required for commercial use of WHO material. The figures here are facts",
+      "title": "WHO terms: ask WHO before commercial use",
       "path": "https://www.who.int/about/policies/publishing/copyright"
     }
   ],
@@ -390,5 +390,6 @@
         ]
       }
     }
-  ]
+  ],
+  "status": "enriched"
 }
