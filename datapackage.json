@@ -1,7 +1,7 @@
 {
   "name": "smallpox-cases",
   "title": "Smallpox Cases by Country until Eradication",
-  "description": "Smallpox reached 218,000 reported cases in 1974, more than in any other year since at least 1959, then was gone from nature by the end of 1977. Reported cases by country and year from the 1920s to the last outbreak in 1978, with world totals from 1959.",
+  "description": "Smallpox reached 218,000 reported cases in 1974, the most since 1958, then was gone from nature by the end of 1977. Reported cases by country and year from the 1920s to the last outbreak in 1978, with world totals from 1959.",
   "keywords": [
     "smallpox cases by country",
     "smallpox cases by year",
@@ -16,7 +16,7 @@
   "licenses": [
     {
       "name": "WHO-terms",
-      "title": "WHO terms: ask WHO before commercial use",
+      "title": "WHO copyright: permission needed to reuse its material",
       "path": "https://www.who.int/about/policies/publishing/copyright"
     }
   ],

@@ -112,6 +112,7 @@ def read_countries():
         assert (c, y) not in rows, (c, y)
         src = "Table 23.11, p. 1095" if (c, y) == ("United Kingdom", 1966) else "Tables 23.2 and 23.11, pp. 1074, 1095" if (c, y) == ("United Kingdom", 1973) else "Table 23.2, p. 1074"
         rows[c, y] = (n, None, "" if (c, y) in NOTES else IMPORTED, src)
+    rows["Djibouti", 1959] = (110, 13, "Outbreak that began with an imported case.", "p. 1041")
     for k in MISSING:
         assert k not in rows, k
         rows[k] = (None, None, "The source gives no figure for this year.", "")
