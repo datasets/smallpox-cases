@@ -111,7 +111,7 @@
           {
             "name": "country_code",
             "type": "string",
-            "description": "Three-letter ISO country code. Blank for former states and groups of territories: Czechoslovakia, French West Africa, Indochina, Korea, Ruanda-Urundi, USSR and Yugoslavia."
+            "description": "Three-letter ISO country code. India before 1947 is British India, which included today's Pakistan and Bangladesh. Blank for former states and groups of territories: Czechoslovakia, French West Africa, Indochina, Korea, Ruanda-Urundi, USSR and Yugoslavia."
           },
           {
             "name": "year",

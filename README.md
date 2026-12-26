@@ -18,7 +18,7 @@ Smallpox reached 218,000 reported cases in 1974, the most since 1958. Three year
 - **WHO's history prints no world total after 1973.** For 1974 to 1978 we add up the countries. For 1970 to 1973, the same sum comes within 50 cases of WHO's total.
 - **Some countries counted only deaths in some years**, among them Mexico from 1922 to 1943 and India from 1920 to 1924. Those numbers are in the `deaths` column.
 - **Gaps:** there are no figures for Pakistan in 1967 to 1969 or Ethiopia in 1967 and 1968. A missing row means we found no figure, not that there was no smallpox.
-- **Borders:** Bangladesh is East Pakistan before 1971. Germany after 1945 is both German states. Korea is South Korea from 1951. Eight West African countries are combined as French West Africa to 1960.
+- **Borders:** India before 1947 is British India, which included today's Pakistan and Bangladesh, so its figures before and after are not for the same area. Bangladesh is East Pakistan before 1971. Germany after 1945 is both German states. Korea is South Korea from 1951. Eight West African countries are combined as French West Africa to 1960.
 - European figures from 1959 cover imported and laboratory outbreaks only.
 
 ## Source and licence
